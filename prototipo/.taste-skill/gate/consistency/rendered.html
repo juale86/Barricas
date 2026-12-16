@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es" data-type="product" data-radius="soft" data-buttons="solid" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-tone="light" data-moments-ready="1" data-ready="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barricas: vinos argentinos con entrega en Córdoba Capital</title>
+<meta name="description" content="Una carta corta de vinos de Mendoza, Salta y la Patagonia. Armá tu selección y te pasamos precio y día de entrega por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barricas: vinos argentinos con entrega en Córdoba Capital">
+<meta property="og:description" content="Armá tu selección de vinos y te pasamos precio y día de entrega por WhatsApp.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ece6dc">
+<!-- <link rel="canonical" href="https://[dominio del cliente]/"> : cuando haya dominio -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&amp;family=Figtree:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ece6dc; --p-surface: #e0d8cb; --p-ink: #241a1a; --p-muted: #4e4542;
+  --p-accent: #6e1f2e; --p-accent-ink: #ece6dc; --p-action: #6e1f2e; --p-action-ink: #ece6dc;
+  --p-inv-bg: #241a1a; --p-inv-surface: #302625; --p-inv-ink: #ece6dc; --p-inv-muted: #99918b;
+  --p-inv-accent: #ece6dc; --p-inv-accent-ink: #241a1a; --p-inv-action: #ece6dc; --p-inv-action-ink: #241a1a;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: only what sits inside a visual -->
+<style>
+  /* la carta: cada fila con su botón a la derecha; el filtro por ocasión oculta filas */
+  .wine-list > li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .wine-list > li[hidden] { display: none; }
+  .wine-list .rows__value { display: flex; align-items: center; gap: var(--s-4); }
+  .wine-badge { font-size: var(--t-small); color: var(--muted); }
+  .qty { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .qty__n { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .qty .btn { min-width: 44px; padding-inline: 0; }
+  .occ-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .occ-chips .btn[aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  #carta .frame, #pedido .order-photo { aspect-ratio: 4 / 3; }
+  .wine-list > li { padding-block: var(--s-3); }
+  #preguntas .faq .faq__item > h3 { font-family: var(--font-display); font-weight: 400; }
+  #ocasiones .tile { --tile-ratio: 1 / 1; }
+  #pedido .order-photo { height: auto; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #carta .grid > *, #pedido .grid > *, #regiones .grid > * { grid-column: auto / span 6; }
+    #ocasiones .tile { --tile-ratio: 4 / 3; }
+  }
+  #pedido .order-box { background: var(--g-alt, var(--surface)); padding: var(--s-7); border-radius: var(--r-lg); }
+  #pedido fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-2); grid-column: 1 / -1; }
+  #pedido fieldset legend { font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); }
+  #pedido .choice { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font-size: var(--t-body); font-weight: 400; }
+  #pedido .choice input { width: 20px; height: 20px; accent-color: var(--action); }
+  @media (max-width: 639px) {
+    #pedido .order-box { padding: var(--s-5); }
+    /* on a phone the carta is two screens: the list and the photo share the second one, no empty foot */
+    #carta { --h: 2; --hm: 2; display: flex; flex-direction: column; }
+    #carta > .wrap, #carta .grid, #carta .grid > .stack-4 { flex: 1; display: flex; flex-direction: column; }
+    #carta .wine-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+    #carta .frame { flex: 1 0 auto; aspect-ratio: auto; min-height: 300px; }
+    .wine-list > li { grid-template-columns: minmax(0, 1fr); }
+    .wine-list .rows__value { grid-column: 1; grid-row: auto; justify-content: space-between; }
+  }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5201/assets/moments/word-highlight/moment.css"></head>
+<body>
+<!-- type: product (site-kind other: vinos vendidos por WhatsApp, sin local a la calle)
+     deal: hero photo, nav nav-split, close close-photo -> re-dealt to the close-word head row without the name (no photograph left), footer footer-dark,
+           rhythm brand-band, buttons solid, mark dots, grounds none (kind other)
+     palette: start.mjs brand (bg #ECE6DC, ink #241A1A, accent #6E1F2E): the user chose "bodega clásica premium" with bordó; limestone of a cellar wall and the bordeaux of the wine itself
+     type: fraunces (Fraunces / Figtree)
+     moments: word-highlight in #como (the statement) -->
+
+<header class="nav nav--split" data-m-nav="1">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Barricas</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#ocasiones">Ocasiones <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button class="nav__expand" type="button" aria-label="Show Ocasiones links" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Para la mesa</p>
+              <a href="#carta" data-occ-link="asado">Para el asado<span>Malbec y blends</span></a>
+              <a href="#carta" data-occ-link="cena">Una cena especial<span>Cabernet Franc y Pinot Noir</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Para celebrar</p>
+              <a href="#carta" data-occ-link="brindar">Para brindar<span>Espumantes y Torrontés</span></a>
+              <a href="#carta" data-occ-link="regalo">Para regalar<span>Cajas de 3 y de 6 botellas</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#carta">Carta</a></div>
+      <div class="nav__item"><a class="nav__link" href="#regiones">Regiones</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#carta">Armar mi selección</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- STAND-IN: cava con barricas (Wikimedia). Reemplazar por una foto propia: botellas de la carta sobre madera, luz de ventana. -->
+  <section class="hero hero--photo is-still is-entered" data-enter="" data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/img/photo-f13268169-1280.jpg" srcset="assets/img/photo-f13268169-500.jpg 500w, assets/img/photo-f13268169-960.jpg 960w, assets/img/photo-f13268169-1280.jpg 1280w" sizes="(max-width: 639px) 209vw, 100vw" width="1280" height="766" alt="Una cava con hileras de barricas de roble bajo luces cálidas" fetchpriority="high" decoding="async" style="--ly-pos: 60% 50%; --ly-pos-phone: 100% 50%" data-phone-fill="" data-source="stand-in" data-subject="barrel cellar">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Vinos argentinos en Córdoba</h1>
+        <p class="hero__lead">20 vinos de Mendoza, Salta y la Patagonia. Elegís las botellas, nos mandás la selección por WhatsApp y te pasamos precio y día de entrega en Córdoba Capital.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#carta">Armar mi selección<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a><a class="btn btn--secondary" href="#ocasiones">Ver vinos por ocasión</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement mo-wh" id="como" data-moment="word-highlight" aria-label="Cómo pedir" data-moment-mounted="1">
+    <div class="wrap">
+      <p class="t-label">Cómo pedir</p>
+      <p class="mo-wh__text" aria-label="No hay precios ni pagos en esta página. Elegís tus vinos, nos mandás la lista por WhatsApp y te respondemos con el precio del día, lo que hay en stock y cuándo te lo llevamos."><span class="mo-w" aria-hidden="true"><span class="mo-i">No</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">hay</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">precios</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">ni</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">pagos</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">en</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">esta</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">página.</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">Elegís</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">tus</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">vinos,</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">nos</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">mandás</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">la</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">lista</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">por</span></span> <strong><span class="mo-w" aria-hidden="true"><span class="mo-i">WhatsApp</span></span></strong> <span class="mo-w" aria-hidden="true"><span class="mo-i">y</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">te</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">respondemos</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">con</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">precio</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">del</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">día,</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">lo</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">que</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">hay</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">en</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">stock</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">y</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">cuándo</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">te</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">lo</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">llevamos.</span></span></p>
+    </div>
+  </section>
+
+  <section class="section" id="ocasiones" aria-labelledby="ocasiones-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ocasiones-h">Vinos para cada ocasión</h2>
+        <p>Elegí el momento y la carta te muestra los vinos que mejor le van.</p>
+      </div>
+      <div class="grid">
+        <!-- STAND-INS (Wikimedia): reemplazar por fotos propias de cada ocasión -->
+        <a class="tile span-3" href="#carta" data-occ-link="asado">
+          <div class="tile__media"><img src="assets/img/photo-f92637847-960.jpg" srcset="assets/img/photo-f92637847-500.jpg 500w, assets/img/photo-f92637847-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 302px" width="960" height="990" alt="Una copa de vino tinto frente al fuego de una chimenea" loading="eager" decoding="async" style="object-position: 30% 40%" data-source="stand-in" data-subject="red wine by the fire"></div>
+          <div class="tile__head"><h3>Tintos para el asado</h3></div>
+          <p>Malbec y blends con cuerpo para la parrilla.</p>
+        </a>
+        <a class="tile tile--text-first span-3" href="#carta" data-occ-link="cena">
+          <div class="tile__head"><h3>Vinos para una cena</h3></div>
+          <p>Cabernet Franc, Pinot Noir y blancos de altura.</p>
+          <div class="tile__media"><img src="assets/img/photo-f25757130-960.jpg" srcset="assets/img/photo-f25757130-500.jpg 500w, assets/img/photo-f25757130-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 460px" width="960" height="640" alt="Una mano sirve vino tinto en una copa" loading="eager" decoding="async" style="object-position: 55% 60%" data-source="stand-in" data-subject="pouring red wine"></div>
+        </a>
+        <a class="tile span-3" href="#carta" data-occ-link="brindar">
+          <div class="tile__media"><img src="assets/img/photo-f189436566-960.jpg" srcset="assets/img/photo-f189436566-500.jpg 500w, assets/img/photo-f189436566-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 302px" width="960" height="1433" alt="Vino blanco servido en una copa durante una reunión al aire libre" loading="eager" decoding="async" style="object-position: 50% 55%" data-source="stand-in" data-subject="pouring white wine"></div>
+          <div class="tile__head"><h3>Espumantes para brindar</h3></div>
+          <p>Espumantes y Torrontés fríos para empezar la noche.</p>
+        </a>
+        <a class="tile tile--text-first span-3" href="#carta" data-occ-link="regalo">
+          <div class="tile__head"><h3>Cajas para regalar</h3></div>
+          <p>Cajas de 3 y de 6 botellas, y pedidos para empresas.</p>
+          <div class="tile__media"><img src="assets/img/photo-f45825945-960.jpg" srcset="assets/img/photo-f45825945-500.jpg 500w, assets/img/photo-f45825945-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 302px" width="960" height="960" alt="Una copa de vino tinto y una de vino blanco" loading="eager" decoding="async" data-source="stand-in" data-subject="red and white wine glasses"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="regiones" aria-labelledby="regiones-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="regiones-h">De dónde vienen los vinos</h2>
+        <p>Bodegas del Valle de Uco y San Rafael en Mendoza, de los valles de Cafayate en Salta y del Alto Valle de Río Negro.</p>
+      </div>
+      <div class="grid">
+        <!-- STAND-INS (Wikimedia): viñedo con la cordillera y racimos. Reemplazar por fotos de las bodegas proveedoras, con permiso. -->
+        <div class="frame frame--photo span-6" style="aspect-ratio: 4 / 3">
+          <img class="frame__img" src="assets/img/photo-f6013097-960.jpg" srcset="assets/img/photo-f6013097-500.jpg 500w, assets/img/photo-f6013097-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 628px" width="960" height="662" alt="Hileras de viñedo al pie de la cordillera nevada en Mendoza" loading="eager" decoding="async" data-source="stand-in" data-subject="Mendoza vineyard and Andes">
+        </div>
+        <div class="frame frame--photo span-6" style="aspect-ratio: 4 / 3">
+          <img class="frame__img" src="assets/img/photo-f12455210-960.jpg" srcset="assets/img/photo-f12455210-500.jpg 500w, assets/img/photo-f12455210-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 628px" width="960" height="636" alt="Racimos de uva tinta maduros en la vid" loading="eager" decoding="async" style="object-position: 50% 40%" data-source="stand-in" data-subject="red grapes on the vine">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="carta" aria-labelledby="carta-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="carta-h">La carta de vinos</h2>
+          <p class="muted">El precio y el stock del día te los pasamos por WhatsApp.</p>
+          <div class="occ-chips" role="group" aria-label="Filtrar por ocasión">
+          <button class="btn btn--secondary" type="button" data-occ="todas" aria-pressed="true">Todos</button>
+          <button class="btn btn--secondary" type="button" data-occ="asado" aria-pressed="false">Asado</button>
+          <button class="btn btn--secondary" type="button" data-occ="cena" aria-pressed="false">Cena</button>
+          <button class="btn btn--secondary" type="button" data-occ="brindar" aria-pressed="false">Brindar</button>
+          <button class="btn btn--secondary" type="button" data-occ="regalo" aria-pressed="false">Regalar</button>
+        </div>
+          <ul class="rows wine-list">
+          <li data-wine="Malbec Reserva" data-occ-list="asado cena"><span class="rows__name">Malbec Reserva</span><p class="t-small muted">Malbec 2021, Valle de Uco, Mendoza</p><span class="rows__value"><span class="qty"><button type="button" class="btn btn--secondary" aria-label="Agregar Malbec Reserva a mi selección">Agregar</button></span></span></li>
+          <li data-wine="Cabernet Franc" data-occ-list="cena regalo"><span class="rows__name">Cabernet Franc</span><p class="t-small muted">Cabernet Franc 2020, Gualtallary, Mendoza</p><span class="rows__value"><span class="wine-badge">Edición limitada</span><span class="qty"><button type="button" class="btn btn--secondary" aria-label="Agregar Cabernet Franc a mi selección">Agregar</button></span></span></li>
+          <li data-wine="Blend de altura" data-occ-list="asado regalo"><span class="rows__name">Blend de altura</span><p class="t-small muted">Malbec y Cabernet Sauvignon 2019, Cafayate, Salta</p><span class="rows__value"><span class="wine-badge">Edición limitada</span><span class="qty"><button type="button" class="btn btn--secondary" aria-label="Agregar Blend de altura a mi selección">Agregar</button></span></span></li>
+          <li data-wine="Torrontés" data-occ-list="brindar cena"><span class="rows__name">Torrontés</span><p class="t-small muted">Torrontés 2023, Cafayate, Salta</p><span class="rows__value"><span class="qty"><button type="button" class="btn btn--secondary" aria-label="Agregar Torrontés a mi selección">Agregar</button></span></span></li>
+          <li data-wine="Pinot Noir" data-occ-list="cena regalo" data-soldout=""><span class="rows__name">Pinot Noir</span><p class="t-small muted">Pinot Noir 2022, Río Negro, Patagonia</p><span class="rows__value"><span class="wine-badge">Sin stock</span><span class="qty"></span></span></li>
+          <li data-wine="Espumante Extra Brut" data-occ-list="brindar regalo"><span class="rows__name">Espumante Extra Brut</span><p class="t-small muted">Chardonnay y Pinot Noir, Valle de Uco, Mendoza</p><span class="rows__value"><span class="qty"><button type="button" class="btn btn--secondary" aria-label="Agregar Espumante Extra Brut a mi selección">Agregar</button></span></span></li>
+        </ul>
+        </div>
+        <!-- STAND-IN: barricas apiladas (Wikimedia). Reemplazar por una foto propia del depósito o de las cajas. -->
+        <div class="frame frame--photo span-6 start-7">
+          <img class="frame__img" src="assets/img/photo-f16135098-960.jpg" srcset="assets/img/photo-f16135098-500.jpg 500w, assets/img/photo-f16135098-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 628px" width="960" height="636" alt="Barricas de roble apiladas en una bodega" loading="eager" decoding="async" style="object-position: 35% 50%" data-source="stand-in" data-subject="stacked oak barrels">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--faq" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="preguntas-h">Preguntas sobre envíos y pagos</h2>
+          <p class="muted">Lo que más nos consultan sobre envíos, pagos y regalos.</p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>¿Dónde entregan?</h3><p>En Córdoba Capital. Coordinamos el día y la franja horaria por WhatsApp.</p></div>
+          <div class="faq__item"><h3>¿Puedo retirar el pedido?</h3><p>Sí. Al confirmar te pasamos el punto de retiro y el horario.</p></div>
+          <div class="faq__item"><h3>¿Cómo se paga?</h3><p>Con transferencia, en efectivo o con un link de Mercado Pago.</p></div>
+          <div class="faq__item"><h3>¿Por qué no hay precios en la web?</h3><p>Los precios cambian seguido. Por WhatsApp te pasamos el del día, junto con lo que hay en stock.</p></div>
+          <div class="faq__item"><h3>¿Arman cajas de regalo?</h3><p>Sí, de 3 y de 6 botellas, y pedidos para empresas. Contanos cuántas necesitás.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--order" id="pedido" aria-labelledby="pedido-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="pedido-h">Tu selección de vinos</h2>
+          <p class="measure">Revisá las botellas y completá tus datos. Se abre WhatsApp con el pedido escrito: solo tenés que tocar enviar.</p>
+          <p class="t-small muted" data-cart-empty="">Todavía no sumaste vinos. Elegilos en <a class="link" href="#carta">la carta</a>.</p>
+          <ul class="rows" data-cart-list="" hidden=""></ul>
+          <!-- STAND-IN: corcho (Wikimedia). Reemplazar por una foto propia: una caja de vinos lista para entregar. -->
+          <div class="frame frame--fill order-photo">
+            <img class="frame__img" src="assets/img/photo-f28572534-960.jpg" srcset="assets/img/photo-f28572534-500.jpg 500w, assets/img/photo-f28572534-960.jpg 960w, assets/img/photo-f28572534.jpg 1280w" sizes="(max-width: 1023px) 100vw, 628px" width="1280" height="853" alt="Un corcho de vino tinto apoyado sobre una mesa" loading="eager" decoding="async" style="object-position: 25% 50%" data-source="stand-in" data-subject="wine cork">
+          </div>
+        </div>
+        <div class="span-6 start-7 order-box">
+          <!-- se envía a wa.me con el mensaje armado en el campo oculto "text"; número provisorio hasta tener el del cliente -->
+          <form class="form" action="https://wa.me/5493510000000" method="get" target="_blank" rel="noopener" data-fix="Revisá {n} campos." novalidate="">
+            <input type="hidden" name="text" value="Hola! Quisiera hacer una consulta sobre los vinos.
+
+Nombre: 
+Barrio: 
+Entrega: Envío a domicilio
+Pedido #BRC-8917" data-wa-text="">
+            <div class="field field--full"><label for="f-name">Tu nombre</label>
+              <input id="f-name" type="text" autocomplete="name" required="" aria-describedby="f-name-err" data-wa-name="">
+              <p class="field__error" id="f-name-err" hidden="">Escribí tu nombre para que sepamos a quién responder.</p></div>
+            <div class="field field--full"><label for="f-barrio">Barrio</label>
+              <input id="f-barrio" type="text" autocomplete="address-level3" required="" aria-describedby="f-barrio-err" data-wa-barrio="">
+              <p class="field__error" id="f-barrio-err" hidden="">Escribí tu barrio de Córdoba Capital.</p></div>
+            <fieldset>
+              <legend>Entrega</legend>
+              <label class="choice"><input type="radio" name="entrega-ui" value="Envío a domicilio" checked="" data-wa-entrega=""> Envío a domicilio</label>
+              <label class="choice"><input type="radio" name="entrega-ui" value="Retiro" data-wa-entrega=""> Retiro</label>
+            </fieldset>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Enviar por WhatsApp</button></div>
+            <p class="form__status" role="status" data-form-status=""></p>
+            <p class="t-small muted">Te respondemos por WhatsApp con el precio y la disponibilidad.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Armá tu selección de vinos</h2><p class="t-lead">Te respondemos por WhatsApp con el precio y el día de entrega.</p></div>
+        <a class="btn btn--primary" href="#carta">Armar mi selección<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Barricas</a>
+          <p class="footer__lede">Vinos argentinos con entrega en Córdoba Capital.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Vinos</h3><ul><li><a href="#carta">Carta</a></li><li><a href="#ocasiones">Ocasiones</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pedido</h3><ul><li><a href="#pedido">Mi selección</a></li><li><a href="#como">Cómo pedir</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Bodegas</h3><ul><li><a href="#regiones">Regiones</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ayuda</h3><ul><li><a href="#preguntas">Preguntas</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 Barricas. Prohibida su venta a menores de 18 años. Beber con moderación.</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Fotos vía Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="selection.js" defer=""></script>
+
+
+</body></html>

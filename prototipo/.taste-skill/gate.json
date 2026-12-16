@@ -1,0 +1,374 @@
+{
+ "start": "2026-12-07T04:52:15.208Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-07T05:32:50.656Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T05:35:11.248Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T05:41:06.494Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "allow",
+   "reason": "GATE: PASS"
+  },
+  {
+   "at": "2026-12-07T05:41:18.650Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-07T11:29:07.711Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T11:29:10.816Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "product",
+  "category": "vinos argentinos seleccionados",
+  "primary": "Armar mi selección",
+  "rounds": 3,
+  "start": "2026-12-07T04:52:15.208Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "6cc61963bea69ee0:29f59291",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "2a245a937700913c",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.grid > a.tile.span-3:nth-of-type(1) > div.tile__head > h3 \"Tintos para el asado\"",
+    "msg": "\"Tintos para el asado\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Espumantes para brindar\", \"Cajas para regalar\", \"Preguntas sobre envíos y\", \"¿Dónde entregan?\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.grid > a.tile.span-3:nth-of-type(1) > div.tile__head > h3 \"Tintos para el asado\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "text-only",
+    "where": "section#preguntas \"Preguntas sobre envíos y pagos\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "card-layout",
+    "where": "section#ocasiones > div.wrap > div.grid \"Tintos para el asado Malbec y blends con\"",
+    "msg": "4 cards with 1 placement of their UI (vary them: rise, corner, a low stack, right)",
+    "fix": "vary the cards of a group: at least three placements, and the ground in its own light on each",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.span-6.start-7 > form.form > div.btn-row > button.btn.btn--primary \"Enviar por WhatsApp\"",
+    "msg": "\"Enviar por WhatsApp\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#ocasiones / section#regiones",
+    "msg": "340px between these sections, +35% against the median 252px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#preguntas / section#pedido",
+    "msg": "375px between these sections, +49% against the median 252px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.grid.grid--top > div.span-6.stack-4 > div.frame.frame--fill > img.frame__img \"photo-f28572534-960.jpg\"",
+    "msg": "4 photographs in more than one look: lightness from 0.12 to 0.50; saturation from 0.19 to 0.53; the odd one out is photo-f28572534-960.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Barricas\"",
+    "msg": "\"Barricas\" opens a section headed \"Vinos argentinos en Córdoba\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"Para el asadoMalbec y blends\"",
+    "msg": "\"Para el asadoMalbec y blends\" opens a section headed \"La carta de vinos\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Una cena especialCabernet Franc y Pinot \"",
+    "msg": "\"Una cena especialCabernet Franc y Pinot \" opens a section headed \"La carta de vinos\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Para brindarEspumantes y Torrontés\"",
+    "msg": "\"Para brindarEspumantes y Torrontés\" opens a section headed \"La carta de vinos\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Para regalarCajas de 3 y de 6 botellas\"",
+    "msg": "\"Para regalarCajas de 3 y de 6 botellas\" opens a section headed \"La carta de vinos\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Regiones\"",
+    "msg": "\"Regiones\" opens a section headed \"De dónde vienen los vinos\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "main#top > section.hero.hero--photo \"Vinos argentinos en Córdoba 20 vinos de \"",
+    "msg": "4 flat grounds across the page (#1b1b1b section, #ece6dc section x5, #6e1f2e section, #241a1a footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Armá tu selección de vinos\"",
+    "msg": "46% of the section is empty: 320px of empty rows between its content, 2% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"armar mi selección\"",
+    "msg": "\"armar mi selección\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#carta \"La carta de vinos\"",
+    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#pedido \"Tu selección de vinos\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#regiones / section#carta",
+    "msg": "uneven space at the edge of a band: 94px outside its edge, 48px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#pedido / footer#contact",
+    "msg": "uneven space at the edge of a band: 48px outside its edge, 94px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#ocasiones > div.wrap > div.grid \"Tintos para el asado Malbec y blends con\"",
+    "msg": "the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below",
+    "fix": "set the gap between rows at twice the gap between a picture and its caption or more",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.grid.grid--top > div.span-6.stack-4 > div.frame.frame--fill > img.frame__img \"photo-f28572534-500.jpg\"",
+    "msg": "9 photographs in more than one look: lightness from 0.13 to 0.71; saturation from 0.13 to 0.61; the odd one out is photo-f28572534-500.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#regiones \"De dónde vienen los vinos Bodegas del Va\"",
+    "msg": "4 flat grounds across the page (#ece6dc section x6, #6e1f2e section, #e0d8cb band, #241a1a footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 107,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "div.grid > a.tile.span-3:nth-of-type(1) > div.tile__head > h3 \"Tintos para el asado\"",
+   "msg": "\"Tintos para el asado\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Espumantes para brindar\", \"Cajas para regalar\", \"Preguntas sobre envíos y\", \"¿Dónde entregan?\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.grid > a.tile.span-3:nth-of-type(1) > div.tile__head > h3 \"Tintos para el asado\""
+   ],
+   "reason": "Spanish headings that do name the product: tintos, vinos, espumantes and cajas are the goods sold; the check reads English nouns only"
+  }
+ ],
+ "warnCount": 24,
+ "at": "2026-12-07T05:41:06.495Z"
+}

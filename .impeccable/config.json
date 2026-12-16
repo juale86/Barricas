@@ -1,0 +1,25 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "prototipo/assets/**/demo*.html",
+      "prototipo/assets/**/_demo/**",
+      "prototipo/assets/**/_lab/**",
+      "prototipo/assets/components/**",
+      "prototipo/assets/moments/giant-type-pass/**",
+      "prototipo/credits.html",
+      "prototipo/assets/ui/index.html",
+      "prototipo/assets/ui/*/fragment.*",
+      "prototipo/assets/layout/hero-*.html",
+      "prototipo/assets/ui/cards.html"
+    ],
+    "ignoreValues": []
+  }
+}

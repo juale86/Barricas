@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barricas: photograph credits</title>
+<meta name="description" content="The photographers, licences and source pages of the photographs on the Barricas website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barricas: vinos argentinos con entrega en Córdoba Capital">
+<meta property="og:description" content="Armá tu selección de vinos y te pasamos precio y día de entrega por WhatsApp.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ece6dc">
+<!-- <link rel="canonical" href="https://[dominio del cliente]/"> : cuando haya dominio -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ece6dc; --p-surface: #e0d8cb; --p-ink: #241a1a; --p-muted: #635956;
+  --p-accent: #6e1f2e; --p-accent-ink: #ece6dc; --p-action: #6e1f2e; --p-action-ink: #ece6dc;
+  --p-inv-bg: #241a1a; --p-inv-surface: #302625; --p-inv-ink: #ece6dc; --p-inv-muted: #99918b;
+  --p-inv-accent: #ece6dc; --p-inv-accent-ink: #241a1a; --p-inv-action: #ece6dc; --p-inv-action-ink: #241a1a;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: only what sits inside a visual -->
+<style>
+  /* la carta: cada fila con su botón a la derecha; el filtro por ocasión oculta filas */
+  .wine-list > li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .wine-list > li[hidden] { display: none; }
+  .wine-list .rows__value { display: flex; align-items: center; gap: var(--s-4); }
+  .wine-badge { font-size: var(--t-small); color: var(--muted); }
+  .qty { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .qty__n { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .qty .btn { min-width: 44px; padding-inline: 0; }
+  .occ-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .occ-chips .btn[aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  #carta .frame, #pedido .order-photo { aspect-ratio: 4 / 3; }
+  .wine-list > li { padding-block: var(--s-3); }
+  .faq__item h3 { font-family: var(--font-display); font-weight: 400; }
+  #pedido .order-box { background: var(--g-alt, var(--surface)); padding: var(--s-7); border-radius: var(--r-lg); }
+  #pedido fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-2); grid-column: 1 / -1; }
+  #pedido fieldset legend { font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); }
+  #pedido .choice { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font-size: var(--t-body); font-weight: 400; }
+  #pedido .choice input { width: 20px; height: 20px; accent-color: var(--action); }
+  @media (max-width: 639px) {
+    #pedido .order-box { padding: var(--s-5); }
+    .wine-list > li { grid-template-columns: minmax(0, 1fr); }
+    .wine-list .rows__value { grid-column: 1; grid-row: auto; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<!-- type: product (site-kind other: vinos vendidos por WhatsApp, sin local a la calle)
+     deal: hero photo, nav nav-split, close close-photo -> re-dealt to the close-word head row without the name (no photograph left), footer footer-dark,
+           rhythm brand-band, buttons solid, mark dots, grounds none (kind other)
+     palette: start.mjs brand (bg #ECE6DC, ink #241A1A, accent #6E1F2E): the user chose "bodega clásica premium" with bordó; limestone of a cellar wall and the bordeaux of the wine itself
+     type: fraunces (Fraunces / Figtree)
+     moments: word-highlight in #como (the statement) -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Barricas</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#ocasiones">Ocasiones <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Para la mesa</p>
+              <a href="#carta" data-occ-link="asado">Para el asado<span>Malbec y blends</span></a>
+              <a href="#carta" data-occ-link="cena">Una cena especial<span>Cabernet Franc y Pinot Noir</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Para celebrar</p>
+              <a href="#carta" data-occ-link="brindar">Para brindar<span>Espumantes y Torrontés</span></a>
+              <a href="#carta" data-occ-link="regalo">Para regalar<span>Cajas de 3 y de 6 botellas</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#carta">Carta</a></div>
+      <div class="nav__item"><a class="nav__link" href="#regiones">Regiones</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#carta">Armar mi selección</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <p><a class="link" href="index.html">Barricas</a></p>
+  <section class="credits-list" id="credits" aria-labelledby="credits-h">
+    <h1 id="credits-h">Photograph credits</h1>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Wine_Cellar_at_Chateau_Kirwan.jpg">Jon</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Offering_a_glass_of_red_wine.jpg">FranHogan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Wine_being_poured_into_a_glass.jpg">Fabio Ingrosso</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:A_hand_pours_white_wine_from_a_bottle_into_a_glass,_capturing_the_festive_spirit_of_a_gathering_in_a_garden.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Red_and_white_wine_12-2015.jpg">A.Savin</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Port_wine_barrels_at_the_Croft_warehouse_in_Nova_Vila_de_Gaia_-_Apr_2011.jpg">Ken &amp; Nyetta</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Vi%C3%B1edos_de_Mendoza.jpg">xxxx</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Wine_grapes_nearing_harvest_in_Ontario-also_example_of_trellis_wire.jpg">Graham</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Wine_cork_(3844217211).jpg">Angelo DeSantis from Berkeley, US</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Armá tu selección de vinos</h2><p class="t-lead">Te respondemos por WhatsApp con el precio y el día de entrega.</p></div>
+        <a class="btn btn--primary" href="#carta">Armar mi selección<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Barricas</a>
+          <p class="footer__lede">Vinos argentinos con entrega en Córdoba Capital.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Vinos</h3><ul><li><a href="#carta">Carta</a></li><li><a href="#ocasiones">Ocasiones</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pedido</h3><ul><li><a href="#pedido">Mi selección</a></li><li><a href="#como">Cómo pedir</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Bodegas</h3><ul><li><a href="#regiones">Regiones</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ayuda</h3><ul><li><a href="#preguntas">Preguntas</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Barricas. Prohibida su venta a menores de 18 años. Beber con moderación.</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Fotos vía Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="selection.js" defer></script>
+</body>
+</html>

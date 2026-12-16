@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "product",
+ "category": "vinos argentinos seleccionados",
+ "primary": "Armar mi selección",
+ "rounds": 3,
+ "start": "2026-12-07T04:52:15.208Z",
+ "by": "gate.mjs --start"
+}
