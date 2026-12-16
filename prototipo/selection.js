@@ -16,6 +16,7 @@
   const nameIn = form.querySelector('[data-wa-name]');
   const barrioIn = form.querySelector('[data-wa-barrio]');
   const notaIn = form.querySelector('[data-wa-nota]');
+  const edadIn = form.querySelector('[data-wa-edad]');
   const count = document.querySelector('[data-cart-count]');
   const copyBtn = form.querySelector('[data-wa-copy]');
   const BRAND = 'Barricas'; /* nombre provisorio */
@@ -70,6 +71,7 @@
       : [`¡Hola! Quisiera hacer una consulta sobre los vinos de *${BRAND}*.`];
     return [...lines, '', `*Entrega:* ${entrega}`, `*Barrio:* ${barrioIn.value.trim()}`,
       `*Nombre:* ${nameIn.value.trim()}`, ...(nota ? [`*Aclaración:* ${nota}`] : []),
+      ...(edadIn && edadIn.checked ? ['*Mayor de 18:* Sí'] : []),
       `*Pedido:* #${ORDER}`].join('\n');
   };
 
@@ -93,6 +95,16 @@
 
   form.addEventListener('input', () => { text.value = message(); });
   form.addEventListener('change', () => { text.value = message(); });
+
+  /* "Enviar por WhatsApp": system.js validates first and cancels the submit if a field fails; when it
+     passes, the link carries only the message (no entrega-ui param), encoded with %20, never "+" */
+  form.addEventListener('submit', e => {
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    const url = `${form.action}?text=${encodeURIComponent(message())}`;
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null; else location.href = url;   /* popup blocked: open it in this tab */
+  });
 
   /* "Copiar pedido": the same message, for WhatsApp Web or another phone */
   copyBtn.addEventListener('click', async () => {
