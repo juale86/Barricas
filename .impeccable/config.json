@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-16T19:24:39.550Z",
         "reason": "Claude: flagged chip 'Todos' (aria-pressed) renders #ece6dc on #6e1f2e, about 10:1; static detector misses the [aria-pressed] fill"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototipo/index.html"
+        ],
+        "createdAt": "2026-12-16T19:25:57.260Z",
+        "reason": "Claude: flagged lines are the carta's list rows, open rows separated only by a 1px bottom rule with 12px above and below; no boxed container, so no side inset is expected"
       }
     ]
   }
