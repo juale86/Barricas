@@ -69,8 +69,10 @@
       ? [`¡Hola! Quisiera consultar precio y disponibilidad para este pedido en *${BRAND}*:`, '',
          '*Botellas seleccionadas:*', ...items.map(([w, q]) => `• ${q}x ${w}${origin[w] ? ` (${origin[w]})` : ''}`)]
       : [`¡Hola! Quisiera hacer una consulta sobre los vinos de *${BRAND}*.`];
-    return [...lines, '', `*Entrega:* ${entrega}`, `*Barrio:* ${barrioIn.value.trim()}`,
-      `*Nombre:* ${nameIn.value.trim()}`, ...(nota ? [`*Aclaración:* ${nota}`] : []),
+    const barrio = barrioIn.value.trim(), nombre = nameIn.value.trim();
+    /* the floating button sends before the form is filled: empty fields are left out, never sent blank */
+    return [...lines, '', `*Entrega:* ${entrega}`, ...(barrio ? [`*Barrio:* ${barrio}`] : []),
+      ...(nombre ? [`*Nombre:* ${nombre}`] : []), ...(nota ? [`*Aclaración:* ${nota}`] : []),
       ...(edadIn && edadIn.checked ? ['*Mayor de 18:* Sí'] : []),
       `*Pedido:* #${ORDER}`].join('\n');
   };
@@ -91,19 +93,50 @@
       return li;
     }));
     text.value = message();
+    fabUpdate(total);
   }
 
   form.addEventListener('input', () => { text.value = message(); });
   form.addEventListener('change', () => { text.value = message(); });
+
+  /* the floating WhatsApp button: appears with the first bottle, bumps on each change, hides while the
+     order form's own button is on screen, and opens WhatsApp with the selection in one tap */
+  const fab = document.querySelector('[data-wa-fab]');
+  let fabTotal = 0;
+  function fabUpdate(total) {
+    if (!fab) return;
+    const label = total === 1 ? '1 botella' : `${total} botellas`;
+    fab.setAttribute('aria-label', `Enviar mi selección por WhatsApp (${label})`);
+    if (total > 0 && fabTotal === 0) {
+      fab.hidden = false;
+      fab.classList.remove('is-in'); void fab.offsetWidth; fab.classList.add('is-in');
+    } else if (total > 0 && total !== fabTotal) {
+      fab.classList.remove('is-bump'); void fab.offsetWidth; fab.classList.add('is-bump');
+    } else if (total === 0) {
+      fab.hidden = true; fab.classList.remove('is-in', 'is-bump');
+    }
+    fabTotal = total;
+  }
+  const openWhatsApp = () => {
+    const url = `${form.action}?text=${encodeURIComponent(message())}`;
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null; else location.href = url;   /* popup blocked: open it in this tab */
+  };
+  if (fab) {
+    fab.addEventListener('click', openWhatsApp);
+    fab.addEventListener('animationend', () => fab.classList.remove('is-in', 'is-bump'));
+    const submitBtn = form.querySelector('[type="submit"]');
+    if ('IntersectionObserver' in window && submitBtn) {
+      new IntersectionObserver(([en]) => fab.classList.toggle('is-away', en.isIntersecting)).observe(submitBtn);
+    }
+  }
 
   /* "Enviar por WhatsApp": system.js validates first and cancels the submit if a field fails; when it
      passes, the link carries only the message (no entrega-ui param), encoded with %20, never "+" */
   form.addEventListener('submit', e => {
     if (e.defaultPrevented) return;
     e.preventDefault();
-    const url = `${form.action}?text=${encodeURIComponent(message())}`;
-    const win = window.open(url, '_blank');
-    if (win) win.opener = null; else location.href = url;   /* popup blocked: open it in this tab */
+    openWhatsApp();
   });
 
   /* "Copiar pedido": the same message, for WhatsApp Web or another phone */

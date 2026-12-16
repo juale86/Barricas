@@ -428,15 +428,17 @@ main > :is(.hero, .section--hero) {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   height: var(--btn-h); padding: 0 var(--s-5); border-radius: var(--r-btn); border: 1px solid transparent;
   font: 500 var(--t-body)/1 var(--font-text); letter-spacing: 0; white-space: nowrap; cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease), transform 160ms var(--ease);
 }
 .btn--primary { background: var(--action); color: var(--action-ink); }
-.btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); }
+@media (hover: hover) and (pointer: fine) { .btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); } }
 /* an inverted primary (the action is the ground's ink: a brand band, a lit ground): its hover steps toward the ground, as the filled one steps toward the ink */
-.ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
+@media (hover: hover) and (pointer: fine) { .ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); } }
 /* the ground's own colour with a clear border: never grey on grey, readable on an effect too */
 .btn--secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
-.btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+@media (hover: hover) and (pointer: fine) { .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); } }
+/* touch has no hover: a tap would leave the hover colour stuck on the button, so press feedback lives on :active */
+.btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
 html[data-buttons="pill"] { --r-btn: 999px; }
 html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }

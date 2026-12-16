@@ -57,19 +57,20 @@
     background: transparent; color: var(--action); font: 500 var(--t-small)/1 var(--font-text); letter-spacing: .01em; cursor: pointer;
     transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 120ms var(--ease); }
   .btn-add svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none; }
-  .btn-add:hover { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  @media (hover: hover) and (pointer: fine) { .btn-add:hover { background: var(--action); color: var(--action-ink); border-color: var(--action); } }
   .btn-add:active, .qty--on button:active { transform: scale(.96); }
   /* once added: one joined pill, minus, count, plus */
   .qty--on { height: 44px; padding: 3px; border-radius: 999px; background: var(--action); color: var(--action-ink); }
   .qty--on button { width: 38px; height: 38px; border: 0; border-radius: 999px; background: transparent; color: inherit;
     font: 400 1.15rem/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease), transform 120ms var(--ease); }
-  .qty--on button:hover { background: color-mix(in oklab, var(--action-ink) 16%, transparent); }
+  @media (hover: hover) and (pointer: fine) { .qty--on button:hover { background: color-mix(in oklab, var(--action-ink) 16%, transparent); } }
+  .btn-add, .qty--on button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .qty__n { min-width: 3ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
   .btn-add:focus-visible, .qty--on button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
   /* the page's main buttons: a little more air and tracking */
   .btn--primary, .btn--secondary { padding-inline: var(--s-6); letter-spacing: .01em; }
   .occ-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .occ-chips .btn[aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  .occ-chips .btn[aria-pressed="true"], .occ-chips .btn[aria-pressed="true"]:hover { background: var(--action); color: var(--action-ink); border-color: var(--action); }
   #carta .frame, #pedido .order-photo { aspect-ratio: 4 / 3; }
   .wine-list > li { padding-block: var(--s-3); }
   #preguntas .faq .faq__item > h3 { font-family: var(--font-display); font-weight: 400; }
@@ -85,6 +86,35 @@
   #pedido .choice { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font-size: var(--t-body); font-weight: 400; }
   #pedido .choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
   .btn-add, .btn-add svg { flex: none; }
+  /* logo: the word's box trimmed to cap height and baseline, so align-items centres the letters on the mark */
+  .nav__name { display: block; text-box: trim-both cap alphabetic; }
+  @supports not (text-box: trim-both cap alphabetic) { .nav__name { position: relative; top: 1px; } }
+
+  /* the floating WhatsApp button: shows once the selection has a bottle, sends it in one tap */
+  .wa-fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 45;
+    display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 16px; border: 0; border-radius: 999px;
+    background: #1f8f4e; color: #fff; font: 600 15px/1 var(--font-text); letter-spacing: .01em; cursor: pointer;
+    box-shadow: 0 8px 24px -8px rgb(20 40 25 / .55), 0 2px 6px rgb(0 0 0 / .12);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    transform-origin: 85% 50%; transition: transform 160ms var(--ease), opacity 160ms var(--ease), visibility 0s; }
+  .wa-fab[hidden] { display: inline-flex; visibility: hidden; opacity: 0; transform: translateY(12px) scale(.85); pointer-events: none;
+    transition: transform 160ms var(--ease), opacity 160ms var(--ease), visibility 0s 160ms; }
+  .wa-fab.is-away { visibility: hidden; opacity: 0; transform: translateY(12px) scale(.85); pointer-events: none;
+    transition: transform 160ms var(--ease), opacity 160ms var(--ease), visibility 0s 160ms; }
+  .wa-fab:active { transform: scale(.96); }
+  .wa-fab:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .wa-fab:hover { background: #1a7d44; } }
+  .wa-fab__icon { position: relative; width: 26px; height: 26px; flex: none; }
+  .wa-fab__icon svg { width: 100%; height: 100%; fill: currentColor; }
+  .wa-fab__plus { position: absolute; top: -7px; right: -9px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 999px;
+    background: var(--action); color: var(--action-ink); box-shadow: 0 0 0 2px #1f8f4e; }
+  .wa-fab__plus svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  /* entrance: a pop with a little overshoot; each added bottle bumps the plus */
+  @keyframes wa-in { from { opacity: 0; transform: translateY(16px) scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes wa-bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  .wa-fab.is-in { animation: wa-in 420ms cubic-bezier(.34, 1.56, .64, 1) both; }
+  .wa-fab.is-bump .wa-fab__plus { animation: wa-bump 360ms cubic-bezier(.34, 1.56, .64, 1); }
+  @media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab[hidden], .wa-fab.is-away { transition: none; } .wa-fab.is-in, .wa-fab.is-bump .wa-fab__plus { animation: none; } }
   .wine-badge { white-space: nowrap; }
   @media (max-width: 639px) {
     /* each section as tall as its content: no forced full-screen sections with empty space */
@@ -122,7 +152,7 @@
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Saltar al contenido</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Barricas</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span class="nav__name">Barricas</span></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="#ocasiones">Ocasiones <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -264,7 +294,6 @@
           <div class="faq__item"><h3>¿Dónde entregan?</h3><p>En Córdoba Capital. Coordinamos el día y la franja horaria por WhatsApp.</p></div>
           <div class="faq__item"><h3>¿Puedo retirar el pedido?</h3><p>Sí. Al confirmar te pasamos el punto de retiro y el horario.</p></div>
           <div class="faq__item"><h3>¿Cómo se paga?</h3><p>Con transferencia, en efectivo o con un link de Mercado Pago.</p></div>
-          <div class="faq__item"><h3>¿Por qué no hay precios en la web?</h3><p>Los precios cambian seguido. Por WhatsApp te pasamos el del día, junto con lo que hay en stock.</p></div>
           <div class="faq__item"><h3>¿Arman cajas de regalo?</h3><p>Sí, de 3 y de 6 botellas, y pedidos para empresas. Contanos cuántas necesitás.</p></div>
         </div>
       </div>
@@ -330,7 +359,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Barricas</a>
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span class="nav__name">Barricas</span></a>
           <p class="footer__lede">Vinos argentinos con entrega en Córdoba Capital.</p>
         </div>
         <div class="span-2 footer__col"><h3>Vinos</h3><ul><li><a href="#carta">Carta</a></li><li><a href="#ocasiones">Ocasiones</a></li></ul></div>
@@ -350,6 +379,11 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<button class="wa-fab" type="button" hidden data-wa-fab aria-label="Enviar mi selección por WhatsApp">
+  <span class="wa-fab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.22 8.22 0 1 1 6.87 3.74zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.3z"/></svg>
+    <span class="wa-fab__plus"><svg viewBox="0 0 10 10"><path d="M5 1.5v7M1.5 5h7"/></svg></span></span>
+  <span class="wa-fab__label">Enviar pedido</span>
+</button>
 <script src="selection.js" defer></script>
 </body>
 </html>
