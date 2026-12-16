@@ -3,10 +3,25 @@
    Todo vive en el navegador (localStorage). */
 (() => {
   const KEY = 'barricas-seleccion';
-  const ORDER = 'BRC-' + String(Math.floor(Math.random() * 9000) + 1000);
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { cart = {}; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {} };
+  const ORDER_KEY = 'barricas-pedido';     /* { id, sent }: the order number, kept until a new order starts */
+  const CLIENT_KEY = 'barricas-cliente';   /* { nombre, barrio, entrega, edad }: saved the first time the form is sent */
+  const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+  const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let cart = load(KEY) || {};
+  const save = () => store(KEY, cart);
+
+  /* order number: 6 random characters without look-alikes (no 0/O, 1/I/L), e.g. K7M2QX: about a billion
+     combinations, short enough to read out on the phone */
+  const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  const newId = () => {
+    const r = new Uint8Array(6);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : r.forEach((_, i) => { r[i] = Math.random() * 256; });
+    return [...r].map(n => ABC[n % ABC.length]).join('');
+  };
+  let order = load(ORDER_KEY);
+  if (!order || !order.id) { order = { id: newId(), sent: false }; store(ORDER_KEY, order); }
+  /* a new order starts when the selection fills up again after being emptied, or is changed after a send */
+  const freshOrder = () => { order = { id: newId(), sent: false }; store(ORDER_KEY, order); };
 
   const rows = [...document.querySelectorAll('.wine-list > li[data-wine]')];
   const list = document.querySelector('[data-cart-list]');
@@ -30,7 +45,14 @@
     if (aria) b.setAttribute('aria-label', aria);
     return b;
   };
-  const setQty = (wine, q) => { if (q <= 0) delete cart[wine]; else cart[wine] = q; save(); render(); };
+  let chosen = false;   /* the floating button shows only once a wine is chosen on this visit */
+  const setQty = (wine, q) => {
+    const wasEmpty = Object.keys(cart).length === 0;
+    if (wasEmpty || order.sent) freshOrder();
+    if (q > (cart[wine] || 0)) chosen = true;
+    if (q <= 0) delete cart[wine]; else cart[wine] = q;
+    save(); render();
+  };
 
   /* the control at the end of each row: "Agregar", or − n + once added */
   rows.forEach(li => {
@@ -74,7 +96,7 @@
     return [...lines, '', `*Entrega:* ${entrega}`, ...(barrio ? [`*Barrio:* ${barrio}`] : []),
       ...(nombre ? [`*Nombre:* ${nombre}`] : []), ...(nota ? [`*Aclaración:* ${nota}`] : []),
       ...(edadIn && edadIn.checked ? ['*Mayor de 18:* Sí'] : []),
-      `*Pedido:* #${ORDER}`].join('\n');
+      `*Pedido:* #${order.id}`].join('\n');
   };
 
   function render() {
@@ -96,6 +118,20 @@
     fabUpdate(total);
   }
 
+  /* the customer's details, saved after the first send: the form comes filled and the floating button sends directly */
+  let client = load(CLIENT_KEY);
+  if (client) {
+    nameIn.value = client.nombre || ''; barrioIn.value = client.barrio || '';
+    if (edadIn) edadIn.checked = !!client.edad;
+    const r = [...form.querySelectorAll('[data-wa-entrega]')].find(x => x.value === client.entrega);
+    if (r) r.checked = true;
+  }
+  const saveClient = () => {
+    client = { nombre: nameIn.value.trim(), barrio: barrioIn.value.trim(),
+      entrega: (form.querySelector('[data-wa-entrega]:checked') || {}).value, edad: !!(edadIn && edadIn.checked) };
+    store(CLIENT_KEY, client);
+  };
+
   form.addEventListener('input', () => { text.value = message(); });
   form.addEventListener('change', () => { text.value = message(); });
 
@@ -107,7 +143,8 @@
     if (!fab) return;
     const label = total === 1 ? '1 botella' : `${total} botellas`;
     fab.setAttribute('aria-label', `Enviar mi selección por WhatsApp (${label})`);
-    if (total > 0 && fabTotal === 0) {
+    if (!chosen) { fab.hidden = true; fabTotal = total; return; }
+    if (total > 0 && fab.hidden) {
       fab.hidden = false;
       fab.classList.remove('is-in'); void fab.offsetWidth; fab.classList.add('is-in');
     } else if (total > 0 && total !== fabTotal) {
@@ -118,12 +155,22 @@
     fabTotal = total;
   }
   const openWhatsApp = () => {
+    order.sent = true; store(ORDER_KEY, order);
     const url = `${form.action}?text=${encodeURIComponent(message())}`;
     const win = window.open(url, '_blank');
     if (win) win.opener = null; else location.href = url;   /* popup blocked: open it in this tab */
   };
   if (fab) {
-    fab.addEventListener('click', openWhatsApp);
+    /* first order: the details aren't known yet, so the button takes you to the form (filled once);
+       from the second order on, it opens WhatsApp directly with the saved name and barrio */
+    fab.addEventListener('click', () => {
+      if (client && client.nombre && client.barrio && client.edad) { openWhatsApp(); return; }
+      const status = form.querySelector('[data-form-status]');
+      if (status) status.textContent = 'Completá tus datos una sola vez: la próxima el pedido sale directo.';
+      form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      const first = [nameIn, barrioIn, edadIn].find(el => el && (el.type === 'checkbox' ? !el.checked : !el.value.trim())) || nameIn;
+      setTimeout(() => first.focus({ preventScroll: true }), 450);
+    });
     fab.addEventListener('animationend', () => fab.classList.remove('is-in', 'is-bump'));
     const submitBtn = form.querySelector('[type="submit"]');
     if ('IntersectionObserver' in window && submitBtn) {
@@ -136,6 +183,7 @@
   form.addEventListener('submit', e => {
     if (e.defaultPrevented) return;
     e.preventDefault();
+    saveClient();
     openWhatsApp();
   });
 

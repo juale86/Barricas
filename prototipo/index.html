@@ -114,6 +114,9 @@
   @keyframes wa-bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
   .wa-fab.is-in { animation: wa-in 420ms cubic-bezier(.34, 1.56, .64, 1) both; }
   .wa-fab.is-bump .wa-fab__plus { animation: wa-bump 360ms cubic-bezier(.34, 1.56, .64, 1); }
+  /* room for the floating button: the last wine of the carta and the end of the page clear it */
+  body:has(> .wa-fab:not([hidden])) .wine-list { padding-bottom: 72px; }
+  body:has(> .wa-fab:not([hidden])) footer.closing { padding-bottom: calc(var(--padb) + 88px + env(safe-area-inset-bottom, 0px)); }
   @media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab[hidden], .wa-fab.is-away { transition: none; } .wa-fab.is-in, .wa-fab.is-bump .wa-fab__plus { animation: none; } }
   .wine-badge { white-space: nowrap; }
   @media (max-width: 639px) {
